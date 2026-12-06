@@ -7,7 +7,7 @@
 - Module status: `development`; visibility projection: `private`; release gate: `LOCKED`.
 - Architecture: Local-First / Zero-Dependency / SQLite-backed Checkpoint Store
 - Module Family: ellmos runtime infrastructure (`runtime.library`, `session.checkpoint`)
-- Repository: [ellmos-ai/session-checkpoint](https://github.com/ellmos-ai/session-checkpoint)
+- Repository: [open201miles/session-checkpoint](https://github.com/open201miles/session-checkpoint)
 
 ## System Overview
 
@@ -105,6 +105,6 @@ store.delete(record.id, namespace="agent-workspace", apply=True)
 
 ## Repository & Ecosystem Links
 
-- **Repository**: [ellmos-ai/session-checkpoint](https://github.com/ellmos-ai/session-checkpoint)
-- **Ecosystem Catalog**: [ellmos-ai/stacks](https://github.com/ellmos-ai/stacks)
+- **Repository**: [open201miles/session-checkpoint](https://github.com/open201miles/session-checkpoint)
+- **Ecosystem Catalog**: [open201miles/stacks](https://github.com/open201miles/stacks)
 - **Organization**: [ellmos-ai](https://github.com/ellmos-ai)

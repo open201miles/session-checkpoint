@@ -1,14 +1,14 @@
 # MARKETING-LOG: session-checkpoint
 Date: 2026-09-22
 Operator: Antigravity / Gemini (via GITHUBBOT Pfad B)
-Target Repo: ellmos-ai/session-checkpoint
+Target Repo: open201miles/session-checkpoint
 Canonical Path: C:\_Local_DEV\repos\session-checkpoint
 Version: 0.1.1 (Frozen per T-20260920-167562623)
 
 # Audit & Action Tracking:
-# [2026-08-08 12:00:00 CEST] [RELEASE] ACTION: INITIAL_CARRIER_RELEASE | REPO: ellmos-ai/session-checkpoint | SCOPE: Initial carrier release v0.1.0 with SQLite store, canonical JSON hashing, namespace segregation, bounded imports, and private release gate.
-# [2026-09-18 14:30:00 CEST] [CHORE] ACTION: HYGIENE_HARDENING | REPO: ellmos-ai/session-checkpoint | SCOPE: Release v0.1.1 with CI concurrency controls, hardened Pytest configuration, PEP 621 URLs, .gitignore cloud sync guards, and metadata contract tests.
-# [2026-09-22 11:55:00 CEST] [GITHUBBOT_ONE_REPO_MARKETING_AND_DESIGN] ACTION: PFAD_B_UPGRADE | REPO: ellmos-ai/session-checkpoint | SCOPE: Full Pfad B discoverability baseline: 18-point bilingual quick navigation architecture (README.md & README_de.md) with reciprocal dual HTML anchors (<a id="sec-01">..sec-18), dual Mermaid diagrams (4-tier architecture trust boundary flowchart TD and end-to-end checkpoint lifecycle sequenceDiagram with autonumber and zero semicolons), 10 runtime invariants (INV-LOCAL-01..INV-SLA-10), Level 1 SBOM Drittanbieter-Lizenzen in THIRD_PARTY_LICENSES.md (zero mandatory runtime dependencies, PSF-2.0 stdlib), canonical root NOTICE attribution file (Lukas Geiger, ellmos-ai, open-bricks), statutory § 521 BGB disclaimer and 48h Security Response SLA in SECURITY.md, 10-dimension comparative matrix, structured personas [PERSONA-01]..[PERSONA-04], 20/20 GitHub topics saturation, and expanded contract test suite in tests/test_metadata.py (16 contract tests, 30 passed in full suite).
+# [2026-08-08 12:00:00 CEST] [RELEASE] ACTION: INITIAL_CARRIER_RELEASE | REPO: open201miles/session-checkpoint | SCOPE: Initial carrier release v0.1.0 with SQLite store, canonical JSON hashing, namespace segregation, bounded imports, and private release gate.
+# [2026-09-18 14:30:00 CEST] [CHORE] ACTION: HYGIENE_HARDENING | REPO: open201miles/session-checkpoint | SCOPE: Release v0.1.1 with CI concurrency controls, hardened Pytest configuration, PEP 621 URLs, .gitignore cloud sync guards, and metadata contract tests.
+# [2026-09-22 11:55:00 CEST] [GITHUBBOT_ONE_REPO_MARKETING_AND_DESIGN] ACTION: PFAD_B_UPGRADE | REPO: open201miles/session-checkpoint | SCOPE: Full Pfad B discoverability baseline: 18-point bilingual quick navigation architecture (README.md & README_de.md) with reciprocal dual HTML anchors (<a id="sec-01">..sec-18), dual Mermaid diagrams (4-tier architecture trust boundary flowchart TD and end-to-end checkpoint lifecycle sequenceDiagram with autonumber and zero semicolons), 10 runtime invariants (INV-LOCAL-01..INV-SLA-10), Level 1 SBOM Drittanbieter-Lizenzen in THIRD_PARTY_LICENSES.md (zero mandatory runtime dependencies, PSF-2.0 stdlib), canonical root NOTICE attribution file (Lukas Geiger, ellmos-ai, open-bricks), statutory § 521 BGB disclaimer and 48h Security Response SLA in SECURITY.md, 10-dimension comparative matrix, structured personas [PERSONA-01]..[PERSONA-04], 20/20 GitHub topics saturation, and expanded contract test suite in tests/test_metadata.py (16 contract tests, 30 passed in full suite).
 
 ================================================================================
 1. REPOSITORY AUDIT & DISCOVERABILITY BASELINE

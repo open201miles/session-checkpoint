@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue.svg" alt="Notice Attribution"></a>
-  <a href="https://github.com/ellmos-ai/session-checkpoint/releases"><img src="https://img.shields.io/badge/version-0.1.1-blue.svg" alt="Version 0.1.1"></a>
+  <a href="https://github.com/open201miles/session-checkpoint/releases"><img src="https://img.shields.io/badge/version-0.1.1-blue.svg" alt="Version 0.1.1"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python Version">
   <img src="https://img.shields.io/badge/pytest-36%20passed%20%7C%20100%25-brightgreen.svg" alt="Pytest Tests">
   <img src="https://img.shields.io/badge/integrity-SHA--256%20Verified-success.svg" alt="SHA-256 Verified">
@@ -397,7 +397,7 @@ Checkpoint files contain sensitive local state and require proper filesystem pro
 
 ```bash
 # Clone the repository
-git clone https://github.com/ellmos-ai/session-checkpoint.git
+git clone https://github.com/open201miles/session-checkpoint.git
 cd session-checkpoint
 
 # Install in editable mode with development dependencies
@@ -439,7 +439,7 @@ python -m pytest tests/ -v
 - **[ellmos-ai](https://github.com/ellmos-ai):** Core runtime components, intelligent agent architectures, and local-first developer infrastructure.
 - **[open-bricks](https://github.com/open-bricks):** Umbrella organization promoting modular, self-contained, air-gapped desktop and developer tools.
 - **Sibling Modules:**
-  - `ellmos-ai/stacks`: Modular orchestration and stack definitions.
+  - `open201miles/stacks`: Modular orchestration and stack definitions.
   - `dev-bricks/safe-start-for-codex`: Local safety gating and supervisor for desktop agent automations.
   - `doc-bricks/UniversalMailCleaner`: Local-first desktop mail hygiene tool with strict privacy boundaries.
 
