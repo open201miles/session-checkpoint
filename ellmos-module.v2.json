@@ -39,7 +39,7 @@
   },
   "source_of_truth": {
     "type": "git-repository",
-    "repository": "https://github.com/ellmos-ai/session-checkpoint",
+    "repository": "https://github.com/open201miles/session-checkpoint",
     "path": "."
   }
 }
