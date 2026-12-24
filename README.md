@@ -469,6 +469,8 @@ To empower AI coding assistants (Claude Code, Gemini Antigravity, OpenAI Codex, 
 This software is provided free of charge as open-source software (unentgeltliche Bereitstellung / Schenkung gem. §§ 516 ff. BGB). Under German law (§ 521 BGB) and the terms of the MIT License, liability is limited to intent (Vorsatz) and gross negligence (grobe Fahrlässigkeit).
 
 #### Security Response SLA
+Details: [SECURITY.md](SECURITY.md)
+
 We take security vulnerabilities seriously. Reports submitted via maintainer channels receive:
 - **Initial Response:** Within **48 hours**.
 - **Triage & Mitigation Target:** Within **5 business days**.

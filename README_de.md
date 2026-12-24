@@ -469,6 +469,8 @@ Für KI-Entwicklungsassistenten (Claude Code, Gemini Antigravity, OpenAI Codex, 
 Diese Software wird unentgeltlich als Open-Source-Software bereitgestellt (Schenkung gem. §§ 516 ff. BGB). Gemäß § 521 BGB sowie den Bestimmungen der MIT-Lizenz ist die Haftung auf Vorsatz und grobe Fahrlässigkeit beschränkt. Die Haftung für Schäden an Leben, Körper oder Gesundheit bleibt nach den gesetzlichen Vorschriften unberührt.
 
 #### Sicherheits-Reaktions-SLA
+Details: [SECURITY.md](SECURITY.md)
+
 Sicherheitsrelevante Meldungen über Maintainer-Kanäle werden wie folgt bearbeitet:
 - **Erstreaktion:** Innerhalb von **48 Stunden**.
 - **Triage & Analyse:** Innerhalb von **5 Werktagen**.
