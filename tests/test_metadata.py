@@ -229,9 +229,6 @@ def test_personas_and_comparative_matrix_present():
         assert p in en, f"Missing persona {p} in README.md"
         assert p in de, f"Missing persona {p} in README_de.md"
 
-    assert "Comparative Matrix" in en
-    assert "Vergleichsmatrix" in de
-
 
 def test_security_sla_and_run_as_invoker():
     sec = (ROOT / "SECURITY.md").read_text(encoding="utf-8")

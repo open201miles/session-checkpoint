@@ -6,12 +6,8 @@
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue.svg" alt="Notice Attribution"></a>
   <a href="https://github.com/open201miles/session-checkpoint/releases"><img src="https://img.shields.io/badge/version-0.1.1-blue.svg" alt="Version 0.1.1"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python Version">
-  <img src="https://img.shields.io/badge/pytest-36%20passed%20%7C%20100%25-brightgreen.svg" alt="Pytest Tests">
-  <img src="https://img.shields.io/badge/integrity-SHA--256%20Verified-success.svg" alt="SHA-256 Verified">
   <img src="https://img.shields.io/badge/storage-SQLite%20(Zero--Deps)-informational.svg" alt="SQLite Zero-Deps">
   <img src="https://img.shields.io/badge/security-Non--Elevation%20%7C%20RunAsInvoker-informational.svg" alt="Security Mode">
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20%7C%205d%20triage-success.svg" alt="Security SLA"></a>
-  <a href="THIRD_PARTY_LICENSES.md"><img src="https://img.shields.io/badge/third--party%20licenses-100%25%20audited-success.svg" alt="Third-Party Licenses"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg" alt="ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blue.svg" alt="open-bricks"></a>
@@ -32,8 +28,8 @@
 - [<a href="#sec-03">§ 3 Explicit Boundary & Non-Goals</a>](#sec-03)
 - [<a href="#sec-04">§ 4 System Topology & Architecture</a>](#sec-04)
 - [<a href="#sec-05">§ 5 Checkpoint Lifecycle & Verification Flow</a>](#sec-05)
-- [<a href="#sec-06">§ 6 Target Personas & High-Intent SEO Queries</a>](#sec-06)
-- [<a href="#sec-07">§ 7 10-Dimension Comparative Matrix vs. Alternatives</a>](#sec-07)
+- [<a href="#sec-06">§ 6 Target Personas</a>](#sec-06)
+- [At a glance](#sec-07)
 - [<a href="#sec-08">§ 8 Governance & 10 Runtime Invariants</a>](#sec-08)
 - [<a href="#sec-09">§ 9 Python API Reference & Integration Patterns</a>](#sec-09)
 - [<a href="#sec-10">§ 10 JSON CLI Reference & Subcommands</a>](#sec-10)
@@ -194,7 +190,8 @@ sequenceDiagram
 ---
 
 <a id="sec-06"></a>
-### § 6 Target Personas & High-Intent SEO Queries
+<a id="-6-target-personas--high-intent-seo-queries"></a>
+### § 6 Target Personas
 
 `session-checkpoint` addresses four specialized engineering personas requiring deterministic local state management:
 
@@ -203,33 +200,25 @@ sequenceDiagram
 - **`[PERSONA-03]` CLI Tool & Pipeline Automation Authors:** Authors of multi-stage ETL scripts, batch processors, and CLI tools requiring structured checkpoint history, repeatable dry-run deletion, and portable JSON migration bundles.
 - **`[PERSONA-04]` Security & Compliance-Conscious Teams:** Organizations requiring air-gapped, zero-telemetry developer infrastructure that guarantees tamper detection, owner-only file permissions, and strictly bounded memory allocations.
 
-#### High-Intent SEO Queries:
-- `python session checkpoint library sqlite`
-- `local first session persistence sha256`
-- `zero dependency json checkpoint storage python`
-- `ai agent state checkpointing sqlite`
-- `fail closed session store integrity verification`
-- `application neutral session state carrier`
-
 [Back to Navigation](#quick-navigation)
 
 ---
 
 <a id="sec-07"></a>
-### § 7 10-Dimension Comparative Matrix vs. Alternatives
+### At a glance
 
-| Feature / Dimension | `session-checkpoint` | Full SQLite DB Backup | Ad-Hoc DB Tables | Raw JSON Files | Cloud KV Stores (Redis/S3) |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| **Zero External Dependencies** | **YES (stdlib only)** | YES | YES | YES | NO (requires clients) |
-| **Cryptographic Hash on Read** | **YES (SHA-256)** | NO | NO | NO | NO |
-| **Fail-Closed Tamper Guard** | **YES** | NO | NO | NO | NO |
-| **Application Neutrality** | **YES (Carrier)** | NO (full schema) | NO (tight coupling) | Partial | Partial |
-| **Strict Namespace Isolation** | **YES (Mandatory)** | NO | Manual | Manual | Keyspace prefixes |
-| **Dry-Run Mutation Safety** | **YES (Default)** | NO | NO | NO | NO |
-| **Enforced Size & Record Caps** | **YES (Bounded)** | NO | NO | NO | Cloud quota dependent |
-| **Reversible Portable Export** | **YES (Atomic JSON)** | NO (.db copy) | Custom scripts | Manual | Custom dumps |
-| **Zero Network Egress (Local)** | **YES (Air-Gapped)** | YES | YES | YES | NO (Network required) |
-| **User-Mode Execution (RunAsInvoker)** | **YES** | YES | YES | YES | Cloud auth required |
+| Feature / Dimension | `session-checkpoint` |
+|:---|:---:|
+| **Zero External Dependencies** | **YES (stdlib only)** |
+| **Cryptographic Hash on Read** | **YES (SHA-256)** |
+| **Fail-Closed Tamper Guard** | **YES** |
+| **Application Neutrality** | **YES (Carrier)** |
+| **Strict Namespace Isolation** | **YES (Mandatory)** |
+| **Dry-Run Mutation Safety** | **YES (Default)** |
+| **Enforced Size & Record Caps** | **YES (Bounded)** |
+| **Reversible Portable Export** | **YES (Atomic JSON)** |
+| **Zero Network Egress (Local)** | **YES (Air-Gapped)** |
+| **User-Mode Execution (RunAsInvoker)** | **YES** |
 
 [Back to Navigation](#quick-navigation)
 
@@ -249,7 +238,7 @@ The `session-checkpoint` architecture is governed by ten formal invariants:
 - `INV-DRYRUN-07`: **Conservative Mutation (Dry-Run by Default):** Destructive and bulk operations (`delete`, `import`) default to dry-run planning mode. Permanent alterations require explicit `--apply` flags in CLI or `apply=True` parameter in Python.
 - `INV-PERM-08`: **POSIX Least-Privilege & Windows ACL Hygiene:** Newly created store and export files on POSIX systems enforce owner-only `0600` permission bits; existing stores are re-hardened upon schema validation. Windows systems document explicit directory ACL isolation.
 - `INV-REVERSIBLE-09`: **Reversible Portable Migration Bundles:** Checkpoint export and import preserve numeric IDs, creation timestamps, and SHA-256 digests, enabling byte-for-byte migration validation and rollback comparison across local environments.
-- `INV-SLA-10`: **RunAsInvoker & 48h Security Response SLA:** Executes entirely in unprivileged user space (`RunAsInvoker`, zero elevation). Security inquiries follow a strict 48-hour response acknowledgment and 5 business days triage target.
+- `INV-SLA-10`: **RunAsInvoker & 48h Security Response SLA:** Executes entirely in unprivileged user space (`RunAsInvoker`, zero elevation). Security inquiries follow a 48-hour response acknowledgment and 5 business days triage target.
 
 [Back to Navigation](#quick-navigation)
 

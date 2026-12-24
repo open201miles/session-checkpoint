@@ -6,12 +6,8 @@
   <a href="NOTICE"><img src="https://img.shields.io/badge/attribution-NOTICE-blue.svg" alt="Notice Attribution"></a>
   <a href="https://github.com/open201miles/session-checkpoint/releases"><img src="https://img.shields.io/badge/version-0.1.1-blue.svg" alt="Version 0.1.1"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python Version">
-  <img src="https://img.shields.io/badge/pytest-36%20passed%20%7C%20100%25-brightgreen.svg" alt="Pytest Tests">
-  <img src="https://img.shields.io/badge/integrity-SHA--256%20Verified-success.svg" alt="SHA-256 Verifiziert">
   <img src="https://img.shields.io/badge/storage-SQLite%20(Zero--Deps)-informational.svg" alt="SQLite Zero-Deps">
   <img src="https://img.shields.io/badge/security-Non--Elevation%20%7C%20RunAsInvoker-informational.svg" alt="Sicherheitsmodus">
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/security%20SLA-48h%20%7C%205d%20triage-success.svg" alt="Sicherheits-SLA"></a>
-  <a href="THIRD_PARTY_LICENSES.md"><img src="https://img.shields.io/badge/third--party%20licenses-100%25%20audited-success.svg" alt="Lizenzen Dritter"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="Lizenz"></a>
   <a href="https://github.com/ellmos-ai"><img src="https://img.shields.io/badge/ecosystem-ellmos--ai-blue.svg" alt="ellmos-ai"></a>
   <a href="https://github.com/open-bricks"><img src="https://img.shields.io/badge/umbrella-open--bricks-blue.svg" alt="open-bricks"></a>
@@ -32,8 +28,8 @@
 - [<a href="#sec-03">§ 3 Bewusste Systemgrenzen & Nicht-Ziele</a>](#sec-03)
 - [<a href="#sec-04">§ 4 Systemtopologie & Architektur</a>](#sec-04)
 - [<a href="#sec-05">§ 5 Checkpoint-Lebenszyklus & Verifikationsablauf</a>](#sec-05)
-- [<a href="#sec-06">§ 6 Zielgruppen & Suchbegriffe (SEO)</a>](#sec-06)
-- [<a href="#sec-07">§ 7 10-Dimensionen-Vergleichsmatrix vs. Alternativen</a>](#sec-07)
+- [<a href="#sec-06">§ 6 Zielgruppen</a>](#sec-06)
+- [Eigenschaften im Überblick](#sec-07)
 - [<a href="#sec-08">§ 8 Governance & 10 Laufzeit-Invarianten</a>](#sec-08)
 - [<a href="#sec-09">§ 9 Python-API-Referenz & Integrationsmuster</a>](#sec-09)
 - [<a href="#sec-10">§ 10 JSON-CLI-Referenz & Unterbefehle</a>](#sec-10)
@@ -194,7 +190,8 @@ sequenceDiagram
 ---
 
 <a id="sec-06"></a>
-### § 6 Zielgruppen & Suchbegriffe (SEO)
+<a id="-6-zielgruppen--suchbegriffe-seo"></a>
+### § 6 Zielgruppen
 
 `session-checkpoint` richtet sich an vier spezialisierte Entwicklergruppen, die deterministisches lokales Zustandsmanagement benötigen:
 
@@ -203,33 +200,25 @@ sequenceDiagram
 - **`[PERSONA-03]` CLI-Werkzeug- & Pipeline-Autoren:** Autoren von mehrstufigen ETL-Skripten, Batch-Verarbeitungen und Automationswerkzeugen, die geordnete Checkpoint-Historien, sichere Löschung und portable JSON-Migrationsdateien fordern.
 - **`[PERSONA-04]` Sicherheits- & Compliance-Teams:** Organisationen, die vollständig abgeschottete, telemetriefreie Entwicklerinfrastruktur voraussetzen, welche Bitfehler sofort aufdeckt, strikte Dateirechte erzwingt und Speicherallokationen hart begrenzt.
 
-#### Relevante Suchbegriffe (SEO):
-- `python session checkpoint library sqlite`
-- `local first session persistence sha256`
-- `zero dependency json checkpoint storage python`
-- `ai agent state checkpointing sqlite`
-- `fail closed session store integrity verification`
-- `application neutral session state carrier`
-
 [Zurück zur Navigation](#schnelle-navigation)
 
 ---
 
 <a id="sec-07"></a>
-### § 7 10-Dimensionen-Vergleichsmatrix vs. Alternativen
+### Eigenschaften im Überblick
 
-| Funktion / Eigenschaft | `session-checkpoint` | Kompletter SQLite-Dateischnappschuss | Ad-hoc-Anwendungstabellen | Rohe JSON-Dateien | Cloud-KV-Speicher (Redis/S3) |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| **Null externe Abhängigkeiten** | **JA (nur stdlib)** | JA | JA | JA | NEIN (Clientbibliotheken) |
-| **Kryptografische Hash-Prüfung beim Lesen** | **JA (SHA-256)** | NEIN | NEIN | NEIN | NEIN |
-| **Fail-Closed-Integritätsschutz** | **JA** | NEIN | NEIN | NEIN | NEIN |
-| **Vollständige Anwendungsneutralität** | **JA (Träger)** | NEIN (volles Schema) | NEIN (enge Kopplung) | Teilweise | Teilweise |
-| **Strikte Namensraumtrennung** | **JA (Pflicht)** | NEIN | Manuell | Manuell | Schlüsselpräfixe |
-| **Konservative Löschung (Dry-Run)** | **JA (Standard)** | NEIN | NEIN | NEIN | NEIN |
-| **Erzwungene Größen- & Mengengrenzen** | **JA (Begrenzt)** | NEIN | NEIN | NEIN | Cloud-Quoten |
-| **Reversibler, portabler Export** | **JA (Atomares JSON)** | NEIN (.db-Kopie) | Eigene Skripte | Manuell | Eigene Exporte |
-| **Keinerlei Netzwerk-Egress (Lokal)** | **JA (Air-Gapped)** | JA | JA | JA | NEIN (Netzwerk nötig) |
-| **Ausführung ohne Adminrechte (RunAsInvoker)** | **JA** | JA | JA | JA | Cloud-Tokens nötig |
+| Funktion / Eigenschaft | `session-checkpoint` |
+|:---|:---:|
+| **Null externe Abhängigkeiten** | **JA (nur stdlib)** |
+| **Kryptografische Hash-Prüfung beim Lesen** | **JA (SHA-256)** |
+| **Fail-Closed-Integritätsschutz** | **JA** |
+| **Vollständige Anwendungsneutralität** | **JA (Träger)** |
+| **Strikte Namensraumtrennung** | **JA (Pflicht)** |
+| **Konservative Löschung (Dry-Run)** | **JA (Standard)** |
+| **Erzwungene Größen- & Mengengrenzen** | **JA (Begrenzt)** |
+| **Reversibler, portabler Export** | **JA (Atomares JSON)** |
+| **Keinerlei Netzwerk-Egress (Lokal)** | **JA (Air-Gapped)** |
+| **Ausführung ohne Adminrechte (RunAsInvoker)** | **JA** |
 
 [Zurück zur Navigation](#schnelle-navigation)
 
@@ -249,7 +238,7 @@ Die Architektur von `session-checkpoint` unterliegt zehn verbindlichen Invariant
 - `INV-DRYRUN-07`: **Konservative Mutationen (Dry-Run als Standard):** Löschung und Bündel-Importe laufen standardmäßig als Planungsdurchlauf. Reale Änderungen erfordern `--apply` bzw. `apply=True`.
 - `INV-PERM-08`: **POSIX-Rechte nach Least-Privilege & Windows-ACL-Hygiene:** Neu erstellte Speicher- und Exportdateien erhalten auf POSIX-Systemen ausschließlich Eigentümerrechte (`0600`). Unter Windows greifen Verzeichnis-ACLs.
 - `INV-REVERSIBLE-09`: **Reversible portable Migrationsbündel:** Export und Import bewahren IDs, Erstellungszeitpunkte und SHA-256-Prüfwerte für bytegenaue Vergleichbarkeit und Rollback-Prüfungen.
-- `INV-SLA-10`: **RunAsInvoker & 48-Stunden-Sicherheits-SLA:** Läuft vollständig im unprivilegierten Benutzermodus (`RunAsInvoker`). Sicherheitsanfragen unterliegen einer Reaktionsgarantie von maximal 48 Stunden.
+- `INV-SLA-10`: **RunAsInvoker & 48-Stunden-Sicherheits-SLA:** Läuft vollständig im unprivilegierten Benutzermodus (`RunAsInvoker`). Sicherheitsanfragen unterliegen einer angestrebten Reaktionszeit von 48 Stunden.
 
 [Zurück zur Navigation](#schnelle-navigation)
 

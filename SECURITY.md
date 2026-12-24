@@ -1,5 +1,9 @@
 # Security policy
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 Checkpoint payloads are application-defined and may contain sensitive local context. Keep the
 store and exports outside shared or published directories unless the application has explicitly
 redacted them. On POSIX, the carrier creates these files with owner-only mode bits and restricts
