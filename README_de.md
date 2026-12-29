@@ -238,7 +238,7 @@ Die Architektur von `session-checkpoint` unterliegt zehn verbindlichen Invariant
 - `INV-DRYRUN-07`: **Konservative Mutationen (Dry-Run als Standard):** Löschung und Bündel-Importe laufen standardmäßig als Planungsdurchlauf. Reale Änderungen erfordern `--apply` bzw. `apply=True`.
 - `INV-PERM-08`: **POSIX-Rechte nach Least-Privilege & Windows-ACL-Hygiene:** Neu erstellte Speicher- und Exportdateien erhalten auf POSIX-Systemen ausschließlich Eigentümerrechte (`0600`). Unter Windows greifen Verzeichnis-ACLs.
 - `INV-REVERSIBLE-09`: **Reversible portable Migrationsbündel:** Export und Import bewahren IDs, Erstellungszeitpunkte und SHA-256-Prüfwerte für bytegenaue Vergleichbarkeit und Rollback-Prüfungen.
-- `INV-SLA-10`: **RunAsInvoker & 48-Stunden-Sicherheits-SLA:** Läuft vollständig im unprivilegierten Benutzermodus (`RunAsInvoker`). Sicherheitsanfragen unterliegen einer angestrebten Reaktionszeit von 48 Stunden.
+- `INV-SLA-10`: **RunAsInvoker & 48-Stunden-Sicherheits-SLA:** Läuft vollständig im unprivilegierten Benutzermodus (`RunAsInvoker`). Bei Sicherheitsanfragen strebt der Maintainer eine Antwort innerhalb von 48 Stunden und eine Einschätzung innerhalb von 5 Werktagen an.
 
 [Zurück zur Navigation](#schnelle-navigation)
 
@@ -471,9 +471,9 @@ Diese Software wird unentgeltlich als Open-Source-Software bereitgestellt (Schen
 #### Sicherheits-Reaktions-SLA
 Details: [SECURITY.md](SECURITY.md)
 
-Sicherheitsrelevante Meldungen über Maintainer-Kanäle werden wie folgt bearbeitet:
-- **Erstreaktion:** Innerhalb von **48 Stunden**.
-- **Triage & Analyse:** Innerhalb von **5 Werktagen**.
+Wir nehmen Sicherheitslücken ernst. Die Reaktionszeiten sind Best-Effort-Ziele des Maintainers, keine vertragliche Zusage:
+- **Ziel für die Erstreaktion:** Innerhalb von **48 Stunden**.
+- **Ziel für Triage & Analyse:** Innerhalb von **5 Werktagen**.
 - **Ausführungsrechte:** Ausschließlich unprivilegierter Benutzermodus (`RunAsInvoker`).
 
 #### Lizenz

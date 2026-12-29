@@ -238,7 +238,7 @@ The `session-checkpoint` architecture is governed by ten formal invariants:
 - `INV-DRYRUN-07`: **Conservative Mutation (Dry-Run by Default):** Destructive and bulk operations (`delete`, `import`) default to dry-run planning mode. Permanent alterations require explicit `--apply` flags in CLI or `apply=True` parameter in Python.
 - `INV-PERM-08`: **POSIX Least-Privilege & Windows ACL Hygiene:** Newly created store and export files on POSIX systems enforce owner-only `0600` permission bits; existing stores are re-hardened upon schema validation. Windows systems document explicit directory ACL isolation.
 - `INV-REVERSIBLE-09`: **Reversible Portable Migration Bundles:** Checkpoint export and import preserve numeric IDs, creation timestamps, and SHA-256 digests, enabling byte-for-byte migration validation and rollback comparison across local environments.
-- `INV-SLA-10`: **RunAsInvoker & 48h Security Response SLA:** Executes entirely in unprivileged user space (`RunAsInvoker`, zero elevation). Security inquiries follow a 48-hour response acknowledgment and 5 business days triage target.
+- `INV-SLA-10`: **RunAsInvoker & 48h Security Response SLA:** Executes entirely in unprivileged user space (`RunAsInvoker`, zero elevation). For security inquiries the maintainer aims at a response within 48 hours and a triage within 5 business days.
 
 [Back to Navigation](#quick-navigation)
 
@@ -471,8 +471,8 @@ This software is provided free of charge as open-source software (unentgeltliche
 #### Security Response SLA
 Details: [SECURITY.md](SECURITY.md)
 
-We take security vulnerabilities seriously. Reports submitted via maintainer channels receive:
-- **Initial Response:** Within **48 hours**.
+We take security vulnerabilities seriously. The response times are best-effort targets of the maintainer, not a contractual commitment:
+- **Initial Response Target:** Within **48 hours**.
 - **Triage & Mitigation Target:** Within **5 business days**.
 - **Execution Privileges:** Strictly unprivileged user-mode (`RunAsInvoker`).
 
