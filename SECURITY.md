@@ -1,5 +1,9 @@
 # Security policy
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 Checkpoint payloads are application-defined and may contain sensitive local context. Keep the
 store and exports outside shared or published directories unless the application has explicitly
 redacted them. On POSIX, the carrier creates these files with owner-only mode bits and restricts
@@ -21,6 +25,8 @@ or signature layer before import.
 Do not report a vulnerability by placing payload samples, paths, secrets, or store files in a
 public issue. Use a private maintainer channel and provide the smallest synthetic reproduction.
 
-- **Initial Response SLA:** Within **48 hours** of report receipt.
+The response times are best-effort targets of the maintainer, not a contractual commitment:
+
+- **Initial Response Target:** Within **48 hours** of report receipt.
 - **Triage & Assessment Target:** Within **5 business days**.
 - **Execution Privileges:** Strictly unprivileged user-mode (`RunAsInvoker`). Zero administrative or root elevation.
